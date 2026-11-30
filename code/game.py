@@ -1208,7 +1208,7 @@ class GameInstance:
         add_area_button = tk.Button(self.root, text="Add Area", command=self.add_area)
         add_area_button.pack()
         # Add ingredient to area
-        add_ingredient_to_area_button = tk.Button(self.root, text="Add Ingredient to an Area", command=self.add_ingredient_to_area)
+        add_ingredient_to_area_button = tk.Button(self.root, text="Add Enemy to an Area", command=self.add_enemy_to_area)
         add_ingredient_to_area_button.pack()
         # Quit
         back_button = tk.Button(self.root, text="Back", command=self.main_menu)
@@ -1225,11 +1225,11 @@ class GameInstance:
         enter_name_entry.pack()
         select_type_label = tk.Label(self.root, text="Select ingredient type")
         select_type_label.pack()
-        select_type_entry = tk.Listbox(self.root, selectmode=tk.SINGLE)
+        select_type_entry = tk.Listbox(self.root, selectmode=tk.SINGLE, exportselection=False)
         select_type_entry.pack()
         select_type_entry.insert(0, *["fish", "plant", "meat"])
         
-        add_ingredient_submit = tk.Button(self.root, text="Go!", command=lambda: submit_editor_ingredient(self.connection, enter_name_entry.get(), select_type_entry.get(select_type_entry.curselection())))
+        add_ingredient_submit = tk.Button(self.root, text="Go!", command=lambda: [submit_editor_ingredient(self.connection, enter_name_entry.get(), select_type_entry.get(select_type_entry.curselection())), self.add_ingredient_menu()])
         add_ingredient_submit.pack()
         
         
@@ -1247,13 +1247,13 @@ class GameInstance:
         select_ingredient_label = tk.Label(self.root, text="Select an ingredient")
         select_ingredient_label.pack()
         
-        select_ingredient_entry = tk.Listbox(self.root, selectmode=tk.SINGLE)
+        select_ingredient_entry = tk.Listbox(self.root, selectmode=tk.SINGLE, exportselection=False)
         select_ingredient_entry.insert(0, *ingredients_list)
         select_ingredient_entry.pack()
         
         select_area_label = tk.Label(self.root, text="What area(s) should this ingredient be found in?")
         select_area_label.pack()
-        select_area_dropdown = tk.Listbox(self.root, selectmode="single")
+        select_area_dropdown = tk.Listbox(self.root, selectmode="single", exportselection=False)
         select_area_dropdown.insert(0, *areas_list)
         select_area_dropdown.pack()
         
@@ -1308,7 +1308,7 @@ class GameInstance:
         cookbook_area_label = tk.Label(self.root, text="Select an area for the cookbook to unlock")
         cookbook_area_label.pack()
         
-        cookbook_area_entry = tk.Listbox(self.root, selectmode=tk.SINGLE)
+        cookbook_area_entry = tk.Listbox(self.root, selectmode=tk.SINGLE, exportselection=False)
         cookbook_area_entry.insert(0, *areas_list)
         cookbook_area_entry.pack()
         
@@ -1318,7 +1318,7 @@ class GameInstance:
         cookbook_price_entry = tk.Entry(self.root)
         cookbook_price_entry.pack()
         
-        submit_button = tk.Button(self.root, text="Go!", command=lambda: submit_editor_cookbook(self.connection, cookbook_name_entry.get(), cookbook_area_entry.get(cookbook_area_entry.curselection()), cookbook_price_entry.get()))
+        submit_button = tk.Button(self.root, text="Go!", command=lambda: [submit_editor_cookbook(self.connection, cookbook_name_entry.get(), cookbook_area_entry.get(cookbook_area_entry.curselection()), cookbook_price_entry.get()), self.add_cookbook()])
         submit_button.pack()
         
         back_button = tk.Button(self.root, text="Back", command=self.database_editor_main_menu)
@@ -1340,7 +1340,7 @@ class GameInstance:
         recipe_cookbook_label = tk.Label(self.root, text="Select a cookbook that your recipe is in")
         recipe_cookbook_label.pack()
         
-        recipe_cookbook_entry = tk.Listbox(self.root, selectmode=tk.SINGLE)
+        recipe_cookbook_entry = tk.Listbox(self.root, selectmode=tk.SINGLE, exportselection=False)
         recipe_cookbook_entry.insert(0, *cookbooks_list)
         recipe_cookbook_entry.pack()
         
@@ -1350,7 +1350,7 @@ class GameInstance:
         recipe_price_entry = tk.Entry(self.root)
         recipe_price_entry.pack()
         
-        submit_button = tk.Button(self.root, text="Go!", command=lambda: submit_editor_recipe(self.connection, recipe_name_entry.get(), recipe_cookbook_entry.get(recipe_cookbook_entry.curselection()), recipe_price_entry.get()))
+        submit_button = tk.Button(self.root, text="Go!", command=lambda: [submit_editor_recipe(self.connection, recipe_name_entry.get(), recipe_cookbook_entry.get(recipe_cookbook_entry.curselection()), recipe_price_entry.get()), self.add_recipe()])
         submit_button.pack()
         
         back_button = tk.Button(self.root, text="Back", command=self.database_editor_main_menu)
@@ -1367,14 +1367,14 @@ class GameInstance:
         recipe_name_label = tk.Label(self.root, text="Select recipe name")
         recipe_name_label.pack()
         
-        recipe_name_entry = tk.Listbox(self.root, selectmode=tk.SINGLE)
+        recipe_name_entry = tk.Listbox(self.root, selectmode=tk.SINGLE, exportselection=False)
         recipe_name_entry.insert(0, *recipes_list)
         recipe_name_entry.pack()
         
         ingredient_name_label = tk.Label(self.root, text="Select ingredient name")
         ingredient_name_label.pack()
         
-        ingredient_name_entry = tk.Listbox(self.root, selectmode=tk.SINGLE)
+        ingredient_name_entry = tk.Listbox(self.root, selectmode=tk.SINGLE, exportselection=False)
         ingredient_name_entry.insert(0, *ingredients_list)
         ingredient_name_entry.pack()
         
@@ -1384,7 +1384,7 @@ class GameInstance:
         quantity_input = tk.Entry(self.root)
         quantity_input.pack()
         
-        submit_button = tk.Button(self.root, text="Go!", command=lambda: submit_editor_recipe_ingredient(self.connection, recipe_name_entry.get(recipe_name_entry.curselection()), ingredient_name_entry.get(ingredient_name_entry.curselection()), quantity_input.get()))
+        submit_button = tk.Button(self.root, text="Go!", command=lambda: [submit_editor_recipe_ingredient(self.connection, recipe_name_entry.get(recipe_name_entry.curselection()), ingredient_name_entry.get(ingredient_name_entry.curselection()), quantity_input.get()), self.add_recipe_ingredient()])
         submit_button.pack()
         
         back_button = tk.Button(self.root, text="Back", command=self.database_editor_main_menu)
@@ -1428,7 +1428,7 @@ class GameInstance:
         enemy_desc_entry = tk.Entry(self.root)
         enemy_desc_entry.pack()
         
-        submit_button = tk.Button(self.root, text="Go!", command=lambda: submit_editor_enemy(self.connection, enemy_name_entry.get(), enemy_health_input.get(), enemy_defense_entry.get(), is_boss_boolean.get(), enemy_desc_entry.get()))
+        submit_button = tk.Button(self.root, text="Go!", command=lambda: [submit_editor_enemy(self.connection, enemy_name_entry.get(), enemy_health_input.get(), enemy_defense_entry.get(), is_boss_boolean.get(), enemy_desc_entry.get()), self.add_enemy()])
         submit_button.pack()
         
         back_button = tk.Button(self.root, text="Back", command=self.database_editor_main_menu)
@@ -1444,7 +1444,7 @@ class GameInstance:
         enemy_name_label = tk.Label(self.root, text="Select enemy name")
         enemy_name_label.pack()
         
-        enemy_name_entry = tk.Listbox(self.root, selectmode=tk.SINGLE)
+        enemy_name_entry = tk.Listbox(self.root, selectmode=tk.SINGLE, exportselection=False)
         enemy_name_entry.insert(0, *enemies_list)
         enemy_name_entry.pack()
         
@@ -1460,7 +1460,7 @@ class GameInstance:
         enemy_dice_sides = tk.Entry(self.root)
         enemy_dice_sides.pack()
         
-        submit_button = tk.Button(self.root, text="Go!", command=lambda: submit_editor_enemy_attack_dice(self.connection, enemy_name_entry.get(enemy_name_entry.curselection()), enemy_num_dice_entry.get(), enemy_dice_sides.get()))
+        submit_button = tk.Button(self.root, text="Go!", command=lambda: [submit_editor_enemy_attack_dice(self.connection, enemy_name_entry.get(enemy_name_entry.curselection()), enemy_num_dice_entry.get(), enemy_dice_sides.get()), self.add_enemy_attack_dice()])
         submit_button.pack()
         
         back_button = tk.Button(self.root, text="Back", command=self.database_editor_main_menu)
@@ -1477,14 +1477,14 @@ class GameInstance:
         area_name_label = tk.Label(self.root, text="Input area name")
         area_name_label.pack()
         
-        area_name_entry = tk.Listbox(self.root, selectmode=tk.SINGLE)
+        area_name_entry = tk.Listbox(self.root, selectmode=tk.SINGLE, exportselection=False)
         area_name_entry.insert(0, *areas_list)
         area_name_entry.pack()
         
         enemy_name_label = tk.Label(self.root, text="Input enemy name")
         enemy_name_label.pack()
         
-        enemy_name_entry = tk.Listbox(self.root, selectmode=tk.SINGLE)
+        enemy_name_entry = tk.Listbox(self.root, selectmode=tk.SINGLE, exportselection=False)
         enemy_name_entry.insert(0, *enemies_list)
         enemy_name_entry.pack()
         
@@ -1494,7 +1494,7 @@ class GameInstance:
         enemy_weight_entry = tk.Entry(self.root)
         enemy_weight_entry.pack()
         
-        submit_button = tk.Button(self.root, text="Go!", command=lambda: submit_editor_add_enemy_to_area(self.connection, area_name_entry.get(area_name_entry.curselection()), enemy_name_entry.get(enemy_name_entry.curselection()), enemy_weight_entry.get()))
+        submit_button = tk.Button(self.root, text="Go!", command=lambda: [submit_editor_add_enemy_to_area(self.connection, area_name_entry.get(area_name_entry.curselection()), enemy_name_entry.get(enemy_name_entry.curselection()), enemy_weight_entry.get()), self.add_enemy_to_area()])
         submit_button.pack()
         
         back_button = tk.Button(self.root, text="Back", command=self.database_editor_main_menu)

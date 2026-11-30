@@ -60,7 +60,8 @@ def submit_editor_ingredient(connection, ingredient_name: str, ingredient_type: 
         cursor.execute(
             "SELECT max(ingredient_id) FROM ingredients"
         )
-        max_id = cursor.fetchone()
+        result = cursor.fetchone()
+        max_id = result[0]
         
         cursor.execute(
             "INSERT INTO ingredients VALUES(%s, %s, %s)",
@@ -112,7 +113,7 @@ def submit_editor_area(connection, area_name: str, area_power):
         cursor.close()
         
 def submit_editor_cookbook(connection, name, area, price):
-    cursor= connection.cursor()
+    cursor = connection.cursor()
     try:
         cursor.execute(
             "INSERT INTO cookbooks VALUES(%s, %s, %s)",
@@ -152,7 +153,7 @@ def submit_editor_recipe_ingredient(connection, recipe_name, ingredient_name, qu
             (recipe_name, ingredient_id, quantity)
         )
         connection.commit()
-        messagebox.showinfo(message=f"You successfully added {ingredient_id} to be required to cook {recipe_name}")
+        messagebox.showinfo(message=f"You successfully added {ingredient_name} to be required to cook {recipe_name}")
     except:
         messagebox.showerror(message="Something went wrong. Nothing was added to the database")
         connection.rollback()
