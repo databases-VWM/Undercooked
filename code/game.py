@@ -711,15 +711,24 @@ class GameInstance:
         # Sets up for displaying ingredients in inventory
         ingredients_list = print_ingredients_full(self.restaurant_obj.access_database_inventory_filter_type_id(1))
         
+        recipe_ingredients_str = tk.StringVar()
+        
         # Frames
         orders_frame = tk.Frame(self.root)
         orders_frame.pack(side=tk.LEFT, expand=True, fill="both")
+        
+        recipe_inspect_frame = tk.Frame(self.root)
+        recipe_inspect_frame.pack(side=tk.LEFT, expand=True, fill="both")
         
         ingredients_frame = tk.Frame(self.root)
         ingredients_frame.pack(side=tk.RIGHT, expand=True, fill="both")
         
         buttons_frame = tk.Frame(self.root)
         buttons_frame.pack(side=tk.BOTTOM, expand=True, fill="both")
+        
+        # Recipe inspection GUI display
+        recipe_inspect_label = tk.Label(recipe_inspect_frame, textvariable=recipe_ingredients_str)
+        recipe_inspect_label.pack(side="top", expand=True, fill="both")
         
         # Orders GUI
         orders_interface = tk.Listbox(orders_frame, selectmode=tk.SINGLE)
@@ -738,6 +747,10 @@ class GameInstance:
         # Refreshes the page
         refresh_button = tk.Button(buttons_frame, text="Refresh", command=self.cook_menu)
         refresh_button.pack(side=tk.LEFT, expand=True, fill="both", padx=10)
+        # Shows the ingredients needed to cook a recipe
+        recipe_inspect_button = tk.Button(buttons_frame, text="Inspect Recipe", command= lambda: recipe_ingredients_str.set(self.restaurant_obj.customers[orders_interface.curselection()[0]].display_order_ingredients()))
+        recipe_inspect_button.pack(side=tk.LEFT, expand=True, fill="both", padx=10)
+        # Actually cooks the order and serves the customer
         cook_button = tk.Button(buttons_frame, text="Cook selected order meal", command=lambda: self.cook_order(orders_interface.curselection()[0]))
         cook_button.pack(side=tk.LEFT, expand=True, fill="both", padx=10)
     

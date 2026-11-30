@@ -4,7 +4,7 @@ class Customer:
     def __init__(self, name: str, order: str, room_id: int, connection) -> None:
         self.connection = connection
         self.name = name
-        self.order = Recipe(order, connection)
+        self.order: Recipe = Recipe(order, connection)
         self.room_id = room_id
         
     def still_exist(self) -> bool:
@@ -51,3 +51,6 @@ class Customer:
             self.connection.rollback()
         finally:
             cursor.close()
+    
+    def display_order_ingredients(self) -> str:
+        return self.order.display_ingredients()

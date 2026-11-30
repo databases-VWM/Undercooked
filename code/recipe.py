@@ -1,9 +1,11 @@
 import mysql.connector
+from ingredient import *
 
 # Allows for dynamic creation of an object from the database
 class Recipe:
     def __init__(self, recipe_name: str, connection):
-        cursor = connection.cursor()
+        self.connection = connection
+        cursor = self.connection.cursor()
         
         try:
             cursor.execute(
@@ -43,7 +45,8 @@ class Recipe:
     def display_ingredients(self) -> str:
         ingredients_str = ""
         for i in range(len(self.raw_ingredients)):
-            ingredients_str += str(self.raw_ingredients[i][0]) + ": " + str(self.raw_ingredients[i][1])
+            ingredient_name: str = get_ingredient_name_from_id(self.connection, self.raw_ingredients[i][0])
+            ingredients_str += str(ingredient_name) + ": " + str(self.raw_ingredients[i][1])
             if i != len(self.raw_ingredients) - 1:
                 ingredients_str += "\n\t"
         return ingredients_str
