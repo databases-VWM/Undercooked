@@ -364,6 +364,8 @@ class GameInstance:
         checkpoint_checkbox.pack()
         go_to_wilderness = tk.Button(self.root, text="Go!", command= lambda: self.check_area_select(selected_area.get(), select_checkbox.get()))
         go_to_wilderness.pack()
+        go_back_button = tk.Button(self.root, text="Back", command=self.restaurant_menu)
+        go_back_button.pack()
         
     # Validates the information provided in wilderness_area_select and selects next menu based on it
     def check_area_select(self, selected_area_name: str, checkpoint_bool: bool) -> None:
