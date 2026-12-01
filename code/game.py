@@ -44,7 +44,7 @@ class GameInstance:
         self.armor: Armor = Armor("Chef's Garbs")
         
         # Constant for deciding how many seconds long each day should be
-        self.TIME_CONSTRAINT_SECONDS = 120
+        self.TIME_CONSTRAINT_SECONDS = 240
         # Scalar basis for how much daily rent is
         self.RENT_SCALAR = 10
 
@@ -185,7 +185,9 @@ class GameInstance:
 
     # Ends the program
     def quit_game(self):
+        end_game_call(self.connection, self.room_ID)
         self.root.destroy()
+        sys.exit()
 
     # GUI for creating a room
     def create_room_menu(self):
@@ -780,6 +782,7 @@ class GameInstance:
                     messagebox.showerror(message="Check your supply, chef. You don't have the necessary ingredients to cook that!")
                     self.cook_menu()
                 else:
+                    self.restaurant_obj.money += current_customer.order.price
                     current_customer.delete()
                     self.restaurant_obj.update_restaurant()
                     messagebox.showinfo(message="Order fulfilled!")
